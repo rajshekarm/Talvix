@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-bg: #efe4d4;
+  --panel-bg: rgba(255, 250, 241, 0.92);
+  --panel-border: rgba(184, 140, 93, 0.25);
+  --text-main: #172033;
+  --text-muted: #5d6472;
+  --accent: #b9522c;
+  --accent-soft: #f1d8ca;
+}
+
+body {
+  margin: 0;
+  min-width: 420px;
+  min-height: 640px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(185, 82, 44, 0.18), transparent 24%),
+    linear-gradient(160deg, #efe4d4 0%, #f7f0e7 48%, #e7d4b8 100%);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+#plasmo-shadow-container {
+  width: 100%;
+}
+
+textarea,
+input,
+button {
+  font: inherit;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(23, 32, 51, 0.18);
+  background-clip: padding-box;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-[28px] border border-white/50 bg-white/70 shadow-soft backdrop-blur;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-stone-300/70 bg-white/85 px-4 py-3 text-sm text-ink outline-none transition;
+  }
+
+  .field:focus {
+    @apply border-ember ring-2 ring-ember/20;
+  }
+
+  .label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-2xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-stone-300 bg-white/80 px-4 py-3 text-sm font-semibold text-ink transition hover:bg-white;
+  }
+}
+

@@ -1,0 +1,7 @@
+node_modules
+build
+dist
+.plasmo
+*.log
+package-lock.json
+
