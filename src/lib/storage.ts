@@ -1,8 +1,11 @@
 const STORAGE_KEYS = {
+  analysis: "analysis",
+  analysisResponse: "analysisResponse",
   anthropicApiKey: "anthropicApiKey",
   claudeModel: "claudeModel",
   geminiApiKey: "geminiApiKey",
   geminiModel: "geminiModel",
+  humanGuidance: "humanGuidance",
   instructions: "instructions",
   jobDetails: "jobDetails",
   jobMeta: "jobMeta",
@@ -11,7 +14,11 @@ const STORAGE_KEYS = {
   persistApiKey: "persistApiKey",
   provider: "provider",
   resumeFileName: "resumeFileName",
-  resumeText: "resumeText"
+  resumeText: "resumeText",
+  rewriteResponse: "rewriteResponse",
+  status: "status",
+  structuredResume: "structuredResume",
+  workflowMode: "workflowMode"
 } as const
 
 export { STORAGE_KEYS }

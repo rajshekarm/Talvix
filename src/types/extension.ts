@@ -9,9 +9,47 @@ export interface ExtractedJobDetails {
 }
 
 export type LLMProvider = "claude" | "openai" | "gemini"
+export type WorkflowMode = "automatic" | "controlled"
+
+export interface ResumeJobUnderstanding {
+  atsKeywords: string[]
+  mustHaves: string[]
+  niceToHaves: string[]
+  responsibilities: string[]
+  seniority: string
+  targetRole: string
+}
+
+export interface ResumeCandidateUnderstanding {
+  evidenceToUse: string[]
+  gapsOrRisks: string[]
+  relevantExperience: string[]
+  relevantStrengths: string[]
+  transferableStrengths: string[]
+}
+
+export interface ResumeMatchPlan {
+  alignsStrongly: string[]
+  bulletsToMoveDown: string[]
+  bulletsToMoveUp: string[]
+  deEmphasize: string[]
+  doNotClaim: string[]
+  emphasize: string[]
+  humanReviewChoices: string[]
+  missingOrWeak: string[]
+  rewriteFocus: string[]
+}
+
+export interface ResumeMatchAnalysis {
+  candidateUnderstanding: ResumeCandidateUnderstanding
+  jobUnderstanding: ResumeJobUnderstanding
+  matchPlan: ResumeMatchPlan
+}
 
 export interface ResumeRewriteRequestBody {
+  analysis?: ResumeMatchAnalysis
   apiKey: string
+  humanGuidance?: string
   instructions: string
   jobDetails: string
   model: string
@@ -74,5 +112,22 @@ export interface ResumeRewriteResponseBody {
   response?: string
   error?: string
   resumeDocument?: StructuredResumeDocument
+  status?: number
+}
+
+export interface ResumeAnalysisRequestBody {
+  apiKey: string
+  instructions: string
+  jobDetails: string
+  model: string
+  provider: LLMProvider
+  resumeText: string
+}
+
+export interface ResumeAnalysisResponseBody {
+  analysis?: ResumeMatchAnalysis
+  error?: string
+  ok: boolean
+  response?: string
   status?: number
 }

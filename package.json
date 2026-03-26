@@ -2,7 +2,7 @@
   "name": "resume-builder",
   "version": "0.1.0",
   "private": true,
-  "description": "Plasmo Chrome extension for extracting job details and sending them with a resume to Claude.",
+  "description": "Plasmo Chrome extension for extracting job details and rewriting resumes with Claude, OpenAI, or Gemini.",
   "scripts": {
     "dev": "plasmo dev --target=chrome-mv3",
     "build": "plasmo build --target=chrome-mv3",
@@ -29,20 +29,27 @@
   },
   "manifest": {
     "name": "Resume Builder",
-    "description": "Extract the current job page, add a resume, and send both to Claude.",
+    "description": "Extract the current job page, add a resume, and rewrite it with Claude, OpenAI, or Gemini.",
     "permissions": [
       "activeTab",
       "downloads",
+      "sidePanel",
       "scripting",
       "storage",
       "tabs"
     ],
     "host_permissions": [
-      "https://api.anthropic.com/*"
+      "<all_urls>",
+      "https://api.anthropic.com/*",
+      "https://api.openai.com/*",
+      "https://generativelanguage.googleapis.com/*"
     ],
     "action": {
       "default_popup": "popup.html",
       "default_title": "Resume Builder"
+    },
+    "side_panel": {
+      "default_path": "sidepanel.html"
     }
   }
 }
